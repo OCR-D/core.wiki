@@ -12,7 +12,13 @@ Every METS file needs a `fileGrp USE="INPUT"`.
 
 ## `Mets`
 
-### `listPages`
+### `listVariants`
+
+Lists all variants, i.e. nested METS files used as `INPUT`. In the common case that there is no nesting, this will return just one variant with all the files listed in INPUT.
+
+## `class MetsVariant`
+
+### `List<Page> listInputs()`
 
 If `fileGrp USE="INPUT"` contains `file mimetype="text/xml"`, parse them ([Page](#Page)) and list them.
 
@@ -20,11 +26,24 @@ Otherwise, if `fileGrp USE="INPUT"` contains `file mimetype="image/*"`, generate
   * Creating an `pc:PcGts` and therein
   * an empty `pc:Page` element with `image="<URL>"`
 
-## `Page`
 
-### `image`
+### `Page getInput(i)`
 
-### `getAlternativeImage(comments)`
+### `List<Page> listOutputs()`
 
-## Images, Regions and Coordinates
+### `addOutput(Page page)`
+
+## `class Page`
+
+### `Image getImage()`
+
+### `Image getAlternativeImage(type)`
+
+## `class TextRegion`
+
+### `Image getImage()`
+
+## `class TextLine`
+
+### `Image getAlternativeImage(type)`
 
