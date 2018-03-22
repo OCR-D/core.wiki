@@ -2,6 +2,17 @@
 
 Input can be either a single METS XML file or a ZIP container with a single mets.xml plus referenced files
 
-## Images, Regions and Coordinates
+## Conventions
+
+PAGE XML **MUST** always contain a single page per document
 
 Coordinates are always relative to the full page.
+
+## `listPages`
+
+If `fileGrp USE="INPUT"` contains `file mimetype="text/xml"`, parse them ([Page](#Page)) and list them.
+
+Otherwise, if `fileGrp USE="INPUT"` contains `file mimetype="image/*"`, generate empty PAGE XML from these and v
+
+## Images, Regions and Coordinates
+
