@@ -1,6 +1,10 @@
-# METS API
+# OCRD XML API
+
+This document describes an application programming interface to the input and output format used for processes within the OCR-D project. The format itself is based on [METS]() as a container and for descriptive metadata and [PAGE XML]() for the content.
+
 
 Input can be either a single METS XML file or a ZIP container with a single mets.xml plus referenced files
+
 
 ## Conventions
 
