@@ -8,11 +8,13 @@ PAGE XML **MUST** always contain a single page per document
 
 Coordinates are always relative to the full page.
 
-## `listPages`
+### `listPages`
 
 If `fileGrp USE="INPUT"` contains `file mimetype="text/xml"`, parse them ([Page](#Page)) and list them.
 
-Otherwise, if `fileGrp USE="INPUT"` contains `file mimetype="image/*"`, generate empty PAGE XML from these and v
+Otherwise, if `fileGrp USE="INPUT"` contains `file mimetype="image/*"`, generate empty PAGE XML from these by
+  * Creating an `pc:PcGts` and therein
+  * an empty `pc:Page` element with `image="<URL>"`
 
 ## Images, Regions and Coordinates
 
