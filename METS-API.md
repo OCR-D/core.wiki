@@ -8,6 +8,8 @@ PAGE XML **MUST** always contain a single page per document
 
 Coordinates are always relative to the full page.
 
+Every METS file needs a `fileGrp USE="INPUT"`.
+
 ## `Mets`
 
 ### `listPages`
