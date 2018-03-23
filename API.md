@@ -46,11 +46,39 @@ Input can be either a single METS XML file or a ZIP container with a single mets
 
 [#9]() [#7]()
 
-Every METS file must have 1..n `<fileGrp>`.
+A METS file an have 1..n `<fileGrp>`.  Their `USE` attribute MUST be one of
 
-At least one `<fileGrp>` must have `USE="INPUT"`.
+`@USE` | Type of use for OCR-D
+-- | --
+`OCR-D-IMG`         | The unmanipulated source images
+`OCR-D-IMG-BIN`     | Black-and-White images
+`OCR-D-IMG-GRAY`    | Gray images
+`OCR-D-IMG-CROP`    | Cropped images
+`OCR-D-IMG-DESKEW`  | Deskewed images
+`OCR-D-IMG-DESPECK` | Despeckled images
+`OCR-D-IMG-DEWARP`  | Dewarped images
+`OCR-D-SEG-PAGE`    | Page segmentation
+`OCR-D-SEG-BLOCK`   | Block segmentation
+`OCR-D-SEG-LINE`    | Line segmentation
+`OCR-D-OCR-TESS3`   | Tesseract 3.04 OCR
+`OCR-D-OCR-TESS4`   | Tesseract 4.00 OCR
+`OCR-D-OCR-ANY`     | AnyOCR
+`OCR-D-COR-CIS`     | CIS post-correction
+`OCR-D-COR-ASV`     | ASV post-correction
 
-A METS file can have 0..1 `<fileGrp USE="OUTPUT">`.
+### Generated file `ID` attributes
+
+The `ID` of the files produced SHOULD be `<USE>_<INDEX>`, where `<USE>` is the
+`USE` of surrounding `<mets:fileGrp>` and `<INDEX>` is the zero-padded four-digit index of the file
+within the group. This way, file `ID` are unique within the document.
+
+Example:
+
+```xml
+<mets:fileGrp USE="OCR-D-SEG-LINE">
+  <mets:file ID="OCR-D-SEG-LINE_0001>[...]</mets:file>
+</mets:fileGrp>
+```
 
 ### One PAGE XML document per document page
 
@@ -58,9 +86,7 @@ A single PAGE XML file represents one page in the original document.
 
 Every `<pc:Page>` element MUST have an attribute `image` which MUST always be the source image.
 
-The PAGE XML root element `<pc:PcGts>` MUST have at least one `<pc:Page>`.
-
-It MAY have more than one `<pc:Page>`. **TODO this is not valid in current PAGE-XML**
+The PAGE XML root element `<pc:PcGts>` MUST have exactly one `<pc:Page>`.
 
 ### Images and coordinates
 
@@ -72,10 +98,12 @@ TextRegion or TextLine, the algorithm should be:
 
 * If the element in question has an attribute `imageFilename`, resolve this value
 * If the element has a `<pc:Coords>` subelement, resolve by passing the attribute
-  `imageFilename` of the nearest `<pc:Page>` and the text value of the
+  `imageFilename` of the nearest `<pc:Page>` and the `points` attribute of the
   `<pc:Coords>` element
 
 ## API
+
+<img src="./concepts.png" />
 
 :package:TODO:package: https://github.com/PRImA-Research-Lab/prima-core-libs and its apidocs.
 
