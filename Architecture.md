@@ -51,6 +51,49 @@ Zip file size: 16384306 bytes, number of entries: 11
 -rw-rw-r--  3.0 unx      389 tx defN 18-Mar-20 22:56 00000005.xml
 11 files, 16647094 bytes uncompressed, 16382620 bytes compressed:  1.6%
 ```
+Was ist denn besser?
+provenance muss aber auch noch  für jedes Digitalisat und jeden Schritt bereitgestellt werden.
+##### group by USE
+```
+$> zipinfo groupByUSE.zip 
+Archive:  groupByUSE.zip
+Zip file size: 4397 bytes, number of entries: 14
+-rw-r-----  3.0 unx     7664 tx defN 18-Apr-16 12:51 mets.xml
+drwxr-xr-x  3.0 unx        0 bx stor 18-Apr-16 12:51 OCR-D-IMG/
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:50 OCR-D-IMG/00000001.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:50 OCR-D-IMG/00000002.tif
+drwxr-xr-x  3.0 unx        0 bx stor 18-Apr-16 13:04 OCR-D-IMG-BIN/
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:51 OCR-D-IMG-BIN/00000001_BIN.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:51 OCR-D-IMG-BIN/00000002_BIN.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:04 OCR-D-IMG-BIN/00000001_BIN_PROV.json
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:04 OCR-D-IMG-BIN/00000002_BIN_PROV.json
+drwxr-xr-x  3.0 unx        0 bx stor 18-Apr-16 13:05 OCR-D-SEG-PAGE/
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:51 OCR-D-SEG-PAGE/00000001_SEG_PAGE.xml
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:51 OCR-D-SEG-PAGE/00000002_SEG_PAGE.xml
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:05 OCR-D-SEG-PAGE/00000001_SEG_PAGE_PROV.json
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:05 OCR-D-SEG-PAGE/00000002_SEG_PAGE_PROV.json
+14 files, 7664 bytes uncompressed, 1825 bytes compressed:  76.2%
+```
+##### group by groupID
+```
+$> zipinfo groupByGroupID.zip 
+Archive:  groupByGroupID.zip
+Zip file size: 4275 bytes, number of entries: 13
+-rw-r-----  3.0 unx     7664 tx defN 18-Apr-16 12:51 mets.xml
+drwxr-xr-x  3.0 unx        0 bx stor 18-Apr-16 13:01 OCR-D-IMG_0001/
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:49 OCR-D-IMG_0001/00000001.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:49 OCR-D-IMG_0001/00000001_BIN.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:49 OCR-D-IMG_0001/00000001_SEG_PAGE.xml
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:01 OCR-D-IMG_0001/00000001_BIN_PROV.json
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:01 OCR-D-IMG_0001/00000001_SEG_PAGE_PROV.xml
+drwxr-xr-x  3.0 unx        0 bx stor 18-Apr-16 13:02 OCR-D-IMG_0002/
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:50 OCR-D-IMG_0002/00000002_BIN.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:50 OCR-D-IMG_0002/00000002.tif
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 12:50 OCR-D-IMG_0002/00000002_SEG_PAGE.xml
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:02 OCR-D-IMG_0002/00000002_SEG_PAGE_PROV.xml
+-rw-r--r--  3.0 unx        0 bx stor 18-Apr-16 13:02 OCR-D-IMG_0002/00000002_BIN_PROV.json
+13 files, 7664 bytes uncompressed, 1825 bytes compressed:  76.2%
+```
 
 ```
 $> unzip -p test.ocrd.zip mets.xml
