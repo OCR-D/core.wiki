@@ -52,7 +52,7 @@ Zip file size: 16384306 bytes, number of entries: 11
 11 files, 16647094 bytes uncompressed, 16382620 bytes compressed:  1.6%
 ```
 Was ist denn besser?
-provenance muss aber auch noch  für jedes Digitalisat und jeden Schritt bereitgestellt werden.
+
 ##### group by USE
 ```
 $> zipinfo groupByUSE.zip 
