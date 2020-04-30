@@ -1,1 +1,1 @@
-Welcome to the pyocrd wiki!
+Please see the [ocrd-website wiki](https://github.com/OCR-D/ocrd-website/wiki)
